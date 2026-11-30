@@ -110,6 +110,7 @@
 	- Fix cardinality handling so multiple `+` refinements no longer cause base views or explores to be wrapped in arrays, duplicate `set`, `query`, and `aggregate_table` declarations are flagged as cardinality errors, and repeated NDT `column` / `derived_column` declarations are permitted without error.
 	- Fix base-project wildcard `include` patterns inadvertently matching files inside `imported_projects/`.
 - v10.0.0
+	- ⚡ `assembleModels` now evaluates `include` statements in lexical declaration order relative to the file's own declarations (`declarationOrderIncludes: true` by default) to match Looker's native LookML compiler. Pass `declarationOrderIncludes: false` for the legacy pre-order behavior.
 	- ⚡ Property encoding for `$`-prefixed and JavaScript-reserved property names (e.g. `__proto__`, `constructor`, `prototype`, `toString`) now uses a `$_` prefix (e.g. `$___proto__`, `$_toString`, `$_$name`) so that `$[a-z]`-prefixed keys are unambiguously reserved for parser metadata.
 	- ⚡ Parser-generated error and info properties inside LookML objects and file results now use `$`-prefixed metadata keys (`$error`, `$errors`, `$info`) instead of `error`, `errors`, and `info`, avoiding collisions with user-defined LookML declarations of the same name. Top-level `parseFiles` result keys (`error`, `errors`, `info`) remain unchanged.
 	- Qualify constant references originating from imported projects as `@{//<project>/<constant>}` in assembled `model` objects to disambiguate project context across imported objects.
