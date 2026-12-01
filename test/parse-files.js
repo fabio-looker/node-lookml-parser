@@ -99,7 +99,8 @@ const utOpt = {compact:false, maxArrayLength:3, depth:12, breakLength:60 }
 		const project = await lookmlParser.parseFiles({
 			cwd: pathLib.join(testProjectsLocation, '001-simple-model'),
 			modelAssembly: false,
-			extensions: false
+			extensions: false,
+			constants: false
 		})
 		if (!project.file) throw new Error("Expected project.file")
 		if (project.model) throw new Error("Expected no project.model when modelAssembly: false")

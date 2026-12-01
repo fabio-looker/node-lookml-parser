@@ -1,6 +1,7 @@
 {
 	"parseFileOptions": {
-		"fileOutput": "by-name"
+		"fileOutput": "by-name",
+		"constants": false
 	},
 	"expected": {
 		"file": {

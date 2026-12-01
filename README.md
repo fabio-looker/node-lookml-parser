@@ -114,7 +114,7 @@ const project = await lookmlParser.parseFiles({
 | **Input Files / Pattern** | `-i`, `--input` | `input: string \| Array`<br>*(`source` supported for back-compat)* | N/A *(File level only)* | N/A |
 | **Model Assembly (`include` resolution)** | `-m`, `--models`<br>*(on by default)* | `modelAssembly: boolean`<br>*(default: `true`)* | N/A *(File level only)* | `transformations.assembleModels(project, options)` |
 | **Extensions & Refinements (`extends`, `+`)** | `-x`, `--extensions`<br>*(on by default)* | `extensions: boolean`<br>*(default: `true`)* | N/A *(File level only)* | `transformations.applyExtensionsRefinements(project)`<br>`transformations.removeAbstract(project)` |
-| **Constant Interpolation (`@{...}`)** | `--constants`<br>*(off by default)* | `constants: boolean`<br>*(default: `false`)* | N/A *(File level only)* | `transformations.applyConstants(project)` |
+| **Constant Interpolation (`@{...}`)** | `--constants`<br>*(on by default)* | `constants: boolean`<br>*(default: `true`)* | N/A *(File level only)* | `transformations.applyConstants(project)` |
 | **LookML Strings Metadata (`$strings`)** | `-s`, `--strings`<br>*(**off** by default)* | `strings: boolean`<br>*(JS default: **`true`**)* | `strings: boolean`<br>*(JS default: **`true`**)* | `transformations.dropStrings(project)` |
 | **Line/Position Index (`positions`)** | `-p`, `--positions`<br>*(off by default)* | `positions: boolean`<br>*(default: `false`)* | `positions: boolean`<br>*(default: `false`)* | `transformations.addPositions(project, options)` |
 | **Raw PEG AST (`$ast`)** | `-a`, `--ast`<br>*(off by default)* | `ast: boolean`<br>*(default: `false`)* | `ast: boolean`<br>*(default: `false`)* | N/A *(Parser option during parsing)* |
@@ -172,7 +172,7 @@ The `parseFiles` method and CLI resolve any include statements of the style `"//
 
 During model assembly (`modelAssembly: true`), constant references (`@{const_name}`) in declarations originating from an imported project are qualified with the imported project's prefix (`@{//project_foo/const_name}`) in the assembled `model` output so their originating project scope remains unambiguous.
 
-When `constants: true` (or `--constants` in the CLI) is enabled, `transformations.applyConstants(project)` interpolates `@{...}` constant references in string values across `project.model` (including `override_constant` values configured on `local_dependency` and `remote_dependency` declarations in `manifest.lkml`).
+By default (`constants: true`, or `--no-constants` in the CLI to disable), `transformations.applyConstants(project)` interpolates `@{...}` constant references in string values across `project.model` (including `override_constant` values configured on `local_dependency` and `remote_dependency` declarations in `manifest.lkml`).
 
 ## LookML Schema, Cardinality & Validation
 
