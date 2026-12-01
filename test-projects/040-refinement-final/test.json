@@ -11,6 +11,11 @@
 				"code": "REFINEMENT_AFTER_FINAL",
 				"message": "Refinement not applied to view 'orders' because it was marked final",
 				"model": "test"
+			},
+			{
+				"code": "REFINEMENT_AFTER_FINAL",
+				"message": "Refinement not applied to view 'base_final' because it was marked final",
+				"model": "test"
 			}
 		],
 		"model": {
@@ -22,6 +27,9 @@
 					"orders_child": {
 						"sql_table_name": " child.table ",
 						"label": "Child Refined"
+					},
+					"base_final": {
+						"sql_table_name": " raw.base_final "
 					}
 				}
 			}
