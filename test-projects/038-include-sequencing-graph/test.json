@@ -1,0 +1,67 @@
+{
+	"parseFileOptions": {
+		"fileOutput": "by-name",
+		"transformations": {
+			"applyExtensionsRefinements": true
+		}
+	},
+	"expected": {
+		"model": {
+			"bfs_dfs": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'b' "
+							}
+						}
+					}
+				}
+			},
+			"reinclusion": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'mid' "
+							}
+						}
+					}
+				}
+			},
+			"batch_stmt": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'stmt_2' "
+							}
+						}
+					}
+				}
+			},
+			"batch_glob": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'glob_item_2' "
+							}
+						}
+					}
+				}
+			},
+			"glob_order": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'order_b' "
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

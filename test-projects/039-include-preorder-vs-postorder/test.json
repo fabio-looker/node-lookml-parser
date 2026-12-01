@@ -1,0 +1,70 @@
+{
+	"parseFileOptions": {
+		"fileOutput": "by-name",
+		"transformations": {
+			"applyExtensionsRefinements": true
+		}
+	},
+	"expected": {
+		"model": {
+			"view_after_include": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'addon_parent' "
+							}
+						}
+					}
+				}
+			},
+			"model_after_include": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'model' "
+							}
+						}
+					}
+				}
+			},
+			"view_before_include": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'addon_child_after' "
+							}
+						}
+					}
+				}
+			},
+			"model_before_include": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner": {
+								"sql": " 'other_after' "
+							}
+						}
+					}
+				}
+			},
+			"interleaved_view": {
+				"view": {
+					"target": {
+						"dimension": {
+							"winner_before": {
+								"sql": " 'interleaved_child' "
+							},
+							"winner_after": {
+								"sql": " 'interleaved_after' "
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -11,14 +11,14 @@ At any point, you can verify that `looker-cli` is installed and configured with 
    ```bash
    looker-cli profile ls
    ```
-   *Expected Output*: Displays available profiles. Note which profile is active. If more than one profile is available, a sandbox profile should be identified and set/retrieved as `SANDBOX_PROFILE` in a dev.env file in the local working project.
+   *Expected Output*: Displays available profiles. Note which profile is active. If more than one profile is available, a sandbox profile should be identified and set/retrieved as `SANDBOX_PROFILE` in a `.env.dev` file in the local working project.
 2. **Verify Authentication Token**:
    ```bash
    looker-cli user me --token-file
    ```
    *Expected Output*: Returns user details (e.g., User ID, Email, Name) indicating a valid session token in `~/.looker_auth`.
 3. **Confirm target project & configured models**:
-    A "sandbox project ID" should be identified, and can be set/retrieved as `SANDBOX_PROJECT_ID` in a dev.env file in the local working project.
+    A "sandbox project ID" should be identified, and can be set/retrieved as `SANDBOX_PROJECT_ID` in a `.env.dev` file in the local working project.
     *Note*: In order to explore or inspect models via the API, Looker requires a LookML model configuration. Agents may want to persist to the env file what model names are already configured (e.g., `CONFIGURED_MODELS=test`). Agents *can* configure new models when needed, but reusing an already configured model name avoids those extra steps.
 
     *Configuring a new model via the API*:
@@ -52,12 +52,28 @@ Looker prohibits modifying project files while in `production` mode. Always upda
    ```bash
    looker-cli project file cat <PROJECT_ID> <FILE_PATH> --token-file
    ```
-3. **Update Project File**:
-   Write the desired LookML code to a local temporary file (e.g. `updated_file.lkml`), then upload it:
+3. **Create or Update Project File**:
+   Write the desired LookML code to a local temporary file or pipe via stdin (`-`):
    ```bash
+   # Create a new file (note: parent directory must already exist in the project)
+   looker-cli project file create <PROJECT_ID> <FILE_PATH> ./new_file.lkml --token-file
+   # Or via stdin:
+   cat << 'EOF' | looker-cli project file create <PROJECT_ID> <FILE_PATH> - --token-file
+   ...
+   EOF
+
+   # Update an existing file
    looker-cli project file update <PROJECT_ID> <FILE_PATH> ./updated_file.lkml --token-file
+   # Or via stdin:
+   cat << 'EOF' | looker-cli project file update <PROJECT_ID> <FILE_PATH> - --token-file
+   ...
+   EOF
+
+   # Delete a file
+   looker-cli project file rm <PROJECT_ID> <FILE_PATH> --token-file
    ```
-   *Expected Output*: `Updated file '<FILE_PATH>' in project '<PROJECT_ID>'`
+   *Expected Output*: `Created/Updated/Deleted file '<FILE_PATH>' in/from project '<PROJECT_ID>'`
+   *Note*: If a project returns `"No developer copy found for requested project"`, initialize its dev workspace first via `looker-cli api project reset_project_to_production <PROJECT_ID> --token-file`.
 ---
 ### Running the LookML Validator
 Validate the LookML project code to catch syntax and model errors.
