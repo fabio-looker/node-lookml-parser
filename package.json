@@ -1,6 +1,6 @@
 {
   "name": "lookml-parser",
-  "version": "9.3.1",
+  "version": "10.0.0",
   "description": "Parse LookML",
   "main": "index.js",
   "scripts": {
