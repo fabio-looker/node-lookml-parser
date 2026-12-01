@@ -10,24 +10,32 @@
 			{
 				"code": "REFINEMENT_AFTER_FINAL",
 				"message": "Refinement not applied to view 'orders' because it was marked final",
-				"model": "test"
+				"model": "01_refinement_final"
 			},
 			{
 				"code": "REFINEMENT_AFTER_FINAL",
 				"message": "Refinement not applied to view 'base_final' because it was marked final",
-				"model": "test"
+				"model": "03_base_final"
 			}
 		],
 		"model": {
-			"test": {
+			"01_refinement_final": {
 				"view": {
 					"orders": {
 						"sql_table_name": " a.final "
-					},
+					}
+				}
+			},
+			"02_extends_after_final": {
+				"view": {
 					"orders_child": {
 						"sql_table_name": " child.table ",
 						"label": "Child Refined"
-					},
+					}
+				}
+			},
+			"03_base_final": {
+				"view": {
 					"base_final": {
 						"sql_table_name": " raw.base_final "
 					}
