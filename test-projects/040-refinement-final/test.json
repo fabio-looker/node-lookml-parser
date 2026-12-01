@@ -1,0 +1,30 @@
+{
+	"parseFileOptions": {
+		"fileOutput": "by-name",
+		"transformations": {
+			"applyExtensionsRefinements": true
+		}
+	},
+	"expected": {
+		"errors": [
+			{
+				"code": "REFINEMENT_AFTER_FINAL",
+				"message": "Refinement not applied to view 'orders' because it was marked final",
+				"model": "test"
+			}
+		],
+		"model": {
+			"test": {
+				"view": {
+					"orders": {
+						"sql_table_name": " a.final "
+					},
+					"orders_child": {
+						"sql_table_name": " child.table ",
+						"label": "Child Refined"
+					}
+				}
+			}
+		}
+	}
+}

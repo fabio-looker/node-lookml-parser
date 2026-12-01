@@ -117,6 +117,7 @@
 	- ⚡ Constant interpolation (`constants: true` / `--constants`, `transformations.applyConstants`) is now enabled by default in `parseFiles` and the CLI (use `constants: false` / `--no-constants` to disable), interpolating manifest constants including `override_constant` values across `local_dependency` and `remote_dependency` declarations in assembled models.
 	- Added limited "invalid property for scope" schema validation (`INVALID_PROPERTY_FOR_SCOPE`), reporting errors when known schema properties are declared in scopes where they are not expected.
 	- Expanded schema coverage.
+	- Added support for `final: yes` on view and explore refinements, stopping subsequent refinements from applying and reporting a `REFINEMENT_AFTER_FINAL` validation error.
 	- Fix `project.manifest` so it is only sourced from the root `manifest.lkml` file, ignoring manifests inside subdirectories or imported projects.
 	- Fix `project.file` keys so single-segment filenames in subdirectories (such as `imported_projects/<project>/manifest.lkml`) do not have a spurious leading period inserted before the filename.
 	- Fix backslash handling in quoted strings so only escaped double quotes (`\"`) consume the backslash while preserving backslashes before other characters (such as `@\{...}` escaped constants and `{\{` / `{\%` escaped Liquid tags), and fix position column offsets for strings containing escaped quotes.
