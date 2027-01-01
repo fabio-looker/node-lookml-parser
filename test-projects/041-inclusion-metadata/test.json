@@ -1,0 +1,44 @@
+{
+	"expected": {
+		"inclusions": {
+			"initialGlob": "**/*.lkml",
+			"byModel": {
+				"main": [
+					{ "type": "file", "file": "main.model.lkml" },
+					{ "type": "pattern", "from": "main.model.lkml", "pattern": "views/a*.view.lkml", "matched": ["views/a1.view.lkml", "views/a2.view.lkml"], "duplicates": [] },
+					{ "type": "file", "file": "views/a1.view.lkml" },
+					{ "type": "pattern", "from": "views/a1.view.lkml", "pattern": "a2.view.lkml", "matched": ["views/a2.view.lkml"], "duplicates": [] },
+					{ "type": "file", "file": "views/a2.view.lkml" },
+					{ "type": "pattern", "from": "views/a1.view.lkml", "pattern": "/main.model.lkml", "matched": [], "duplicates": ["main.model.lkml"] },
+					{ "type": "skip", "file": "views/a2.view.lkml", "reason": "duplicate" },
+					{ "type": "pattern", "from": "main.model.lkml", "pattern": "layers/*.layer.lkml", "matched": ["layers/custom.layer.lkml"], "duplicates": [] },
+					{ "type": "file", "file": "layers/custom.layer.lkml" },
+					{ "type": "pattern", "from": "main.model.lkml", "pattern": "missing/*.view.lkml", "matched": [], "duplicates": [] },
+					{ "type": "pattern", "from": "main.model.lkml", "pattern": "//ext/views/shared.view.lkml", "matched": ["imported_projects/ext/views/shared.view.lkml"], "duplicates": [] },
+					{ "type": "file", "file": "imported_projects/ext/views/shared.view.lkml" }
+				]
+			},
+			"byFile": {
+				"imported_projects/ext/views/shared.view.lkml": ["main"],
+				"imported_projects/ext/views/unused.view.lkml": [],
+				"layers/custom.layer.lkml": ["main"],
+				"main.model.lkml": ["main"],
+				"views/a1.view.lkml": ["main"],
+				"views/a2.view.lkml": ["main"],
+				"views/orphan.view.lkml": []
+			}
+		},
+		"model": {
+			"main": {
+				"view": {
+					"a1": {
+						"dimension": {
+							"id": {},
+							"extra": {}
+						}
+					}
+				}
+			}
+		}
+	}
+}
