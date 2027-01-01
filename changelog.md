@@ -121,3 +121,5 @@
 	- Fix `project.file` keys so single-segment filenames in subdirectories (such as `imported_projects/<project>/manifest.lkml`) do not have a spurious leading period inserted before the filename.
 	- Fix backslash handling in quoted strings so only escaped double quotes (`\"`) consume the backslash while preserving backslashes before other characters (such as `@\{...}` escaped constants and `{\{` / `{\%` escaped Liquid tags), and fix position column offsets for strings containing escaped quotes.
 	- Fix model assembly (`assembleModels`) to evaluate `include` statements in lexical declaration order relative to each file's own declarations, matching Looker's native LookML compiler.
+- v10.1.0
+	- Fix file-level cache eviction and deduplication so large projects no longer wipe the disk cache on save or store duplicate entries per file (issue #57).
