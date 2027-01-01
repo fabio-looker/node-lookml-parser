@@ -420,6 +420,67 @@ const utOpt = {compact:false, maxArrayLength:3, depth:12, breakLength:60 }
 
 		return "ok"
 	})
+
+	runner.test("parseFiles exempts .dashboard.lookml YAML files from LookML schema validation", async () => {
+		const yamlModPath = require.resolve('../lib/maybe-yaml-parse')
+		const parseFilesPath = require.resolve('../lib/parse-files')
+		const origYamlMod = require.cache[yamlModPath]
+		const origParseFilesMod = require.cache[parseFilesPath]
+
+		// Stub maybe-yaml-parse so test does not require optional peer dep js-yaml
+		require.cache[yamlModPath] = {
+			id: yamlModPath,
+			filename: yamlModPath,
+			loaded: true,
+			exports: () => ([{
+				dashboard: 'sales_overview',
+				title: 'Sales Overview',
+				layout: 'newspaper',
+				filters: [
+					{ name: 'date_filter', title: 'Date', type: 'date_filter', default_value: '30 days' }
+				],
+				elements: [
+					{
+						name: 'orders_tile',
+						type: 'looker_column',
+						model: 'sales',
+						explore: 'orders',
+						filters: { 'orders.status': 'complete' },
+						listen: { date_filter: 'orders.created_date' }
+					}
+				]
+			}])
+		}
+		delete require.cache[parseFilesPath]
+
+		try {
+			const parseFilesFresh = require('../lib/parse-files')
+			const project = await parseFilesFresh({
+				input: [
+					{ path: 'sales.model.lkml', content: 'include: "sales_overview.dashboard.lookml"\nexplore: orders {}' },
+					{ path: 'sales_overview.dashboard.lookml', content: '- dashboard: sales_overview\n' }
+				]
+			})
+			if (project.errors && project.errors.length > 0) {
+				throw new Error(`Expected no validation errors for .dashboard.lookml, got: ${JSON.stringify(project.errors)}`)
+			}
+			const dashFile = project.file['sales_overview.dashboard']
+			if (!dashFile || !dashFile.dashboard || !dashFile.dashboard.sales_overview) {
+				throw new Error("Expected parsed dashboard object on project.file['sales_overview.dashboard']")
+			}
+			const dashArr = dashFile.dashboard.sales_overview
+			if (!Array.isArray(dashArr) || !Array.isArray(dashArr[0].filters) || !Array.isArray(dashArr[0].elements)) {
+				throw new Error("Expected YAML arrays (filters, elements) to be preserved without LookML singular unwrapping")
+			}
+		} finally {
+			if (origYamlMod) require.cache[yamlModPath] = origYamlMod
+			else delete require.cache[yamlModPath]
+			if (origParseFilesMod) require.cache[parseFilesPath] = origParseFilesMod
+			else delete require.cache[parseFilesPath]
+		}
+
+		return "ok"
+	})
 	}()
 
 function mockConsole(consoleSpec){

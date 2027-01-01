@@ -125,3 +125,5 @@
 	- Fix file-level cache eviction and deduplication so large projects no longer wipe the disk cache on save or store duplicate entries per file (issue #57).
 	- Added `inclusionMetadata` option (enabled by default; `--no-inclusion-metadata` in the CLI to disable) to expose `project.inclusions` (`rootPath`, `initialGlob`, `byModel`, `byFile`) with structured per-model inclusion traces and per-file model membership (issue #56).
 	- Broadened the default `input` file glob from `**/{*.model,*.explore,*.view,manifest}.lkml` to `**/*.lkml` so custom `.lkml` file types (e.g. `*.layer.lkml`) are included by default.
+- v10.1.1
+	- Exempt YAML-based `.lookml` files (such as `.dashboard.lookml`) from LookML schema validation and AST normalization to avoid false-positive `INVALID_PROPERTY_FOR_SCOPE` and type/cardinality errors.
