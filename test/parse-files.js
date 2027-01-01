@@ -380,6 +380,46 @@ const utOpt = {compact:false, maxArrayLength:3, depth:12, breakLength:60 }
 		}
 		return "ok"
 	})
+
+	runner.test("parseFiles inclusionMetadata toggle, rootPath, and validationMode interaction", async () => {
+		const lookmlParser = require('../index.js')
+		const projectDir = pathLib.join(testProjectsLocation, '041-inclusion-metadata')
+
+		// Default: inclusionMetadata is true and rootPath matches resolved cwd
+		const resDefault = await lookmlParser.parseFiles({ cwd: projectDir })
+		if (!resDefault.inclusions) throw new Error("Expected project.inclusions by default")
+		if (resDefault.inclusions.rootPath !== pathLib.resolve(projectDir)) {
+			throw new Error(`Expected rootPath '${pathLib.resolve(projectDir)}', got '${resDefault.inclusions.rootPath}'`)
+		}
+
+		// Opt-out: inclusionMetadata: false omits project.inclusions
+		const resDisabled = await lookmlParser.parseFiles({ cwd: projectDir, inclusionMetadata: false })
+		if (resDisabled.inclusions !== undefined) {
+			throw new Error("Expected project.inclusions to be omitted when inclusionMetadata: false")
+		}
+
+		// In-memory array input: rootPath and initialGlob are null
+		const resArray = await lookmlParser.parseFiles({
+			input: [
+				{ path: 'a.model.lkml', content: 'include: "b.view.lkml"' },
+				{ path: 'b.view.lkml', content: 'view: b {}' }
+			]
+		})
+		if (resArray.inclusions.rootPath !== null || resArray.inclusions.initialGlob !== null) {
+			throw new Error("Expected rootPath and initialGlob to be null for array input")
+		}
+
+		// validationMode with explicit inclusionMetadata: true throws
+		let caught = null
+		try {
+			await lookmlParser.parseFiles({ cwd: projectDir, validationMode: true, inclusionMetadata: true })
+		} catch (e) {
+			caught = e
+		}
+		if (!caught) throw new Error("Expected validationMode + inclusionMetadata: true to throw")
+
+		return "ok"
+	})
 	}()
 
 function mockConsole(consoleSpec){

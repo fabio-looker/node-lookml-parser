@@ -113,6 +113,7 @@ const project = await lookmlParser.parseFiles({
 | :--- | :--- | :--- | :--- | :--- |
 | **Input Files / Pattern** | `-i`, `--input` | `input: string \| Array`<br>*(`source` supported for back-compat)* | N/A *(File level only)* | N/A |
 | **Model Assembly (`include` resolution)** | `-m`, `--models`<br>*(on by default)* | `modelAssembly: boolean`<br>*(default: `true`)* | N/A *(File level only)* | `transformations.assembleModels(project, options)` |
+| **Inclusion Metadata (`inclusions`)** | `--inclusion-metadata`<br>*(on by default; `--no-inclusion-metadata` to disable)* | `inclusionMetadata: boolean`<br>*(default: `true`)* | N/A *(File level only)* | `transformations.assembleModels(project, { inclusionMetadata: true })` |
 | **Extensions & Refinements (`extends`, `+`)** | `-x`, `--extensions`<br>*(on by default)* | `extensions: boolean`<br>*(default: `true`)* | N/A *(File level only)* | `transformations.applyExtensionsRefinements(project)`<br>`transformations.removeAbstract(project)` |
 | **Constant Interpolation (`@{...}`)** | `--constants`<br>*(on by default)* | `constants: boolean`<br>*(default: `true`)* | N/A *(File level only)* | `transformations.applyConstants(project)` |
 | **LookML Strings Metadata (`$strings`)** | `-s`, `--strings`<br>*(**off** by default)* | `strings: boolean`<br>*(JS default: **`true`**)* | `strings: boolean`<br>*(JS default: **`true`**)* | `transformations.dropStrings(project)` |
@@ -145,6 +146,15 @@ If you want to inspect or transform the raw PEG syntax tree directly, `lookmlPar
 ## Position Metadata
 
 When `positions: true` is set (or `transformations.addPositions` is invoked), position data is added under a separate top-level property named `positions`, containing sub-entries for `file` and `model`. Each node for which position data is available will have a `$p` property with the location data for that node.
+
+## Inclusion Metadata (`inclusions`)
+
+By default (`inclusionMetadata: true`, or `--no-inclusion-metadata` in the CLI to disable), `parseFiles` attaches a top-level `inclusions` object capturing file-inclusion resolution across the project (using `$file_path` keys):
+
+- `rootPath`: Resolved root directory used for file discovery (`null` for in-memory array input).
+- `initialGlob`: Effective input glob pattern (defaults to `**/*.lkml`, or `null` for in-memory array input).
+- `byModel`: Map of model name to an ordered event array recording each included file (`{ type: "file", file }`, starting with the model file itself), each evaluated `include:` directive (`{ type: "pattern", from, pattern, matched, duplicates }`), and any skipped duplicate queue entries (`{ type: "skip", file, reason: "duplicate" }`).
+- `byFile`: Map of every parsed file's `$file_path` to the array of model names that transitively include it (`[]` for unincluded/orphaned files).
 
 ## Conditional Comments
 

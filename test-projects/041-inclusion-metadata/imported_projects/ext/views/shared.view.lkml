@@ -1,0 +1,1 @@
+view: shared { dimension: id {} }

@@ -159,6 +159,23 @@ runner.test("parseCliArgs detects caching flags: --cache-dir and --cache-max-mb"
 	return "ok"
 })
 
+runner.test("parseCliArgs detects --no-inclusion-metadata flag", () => {
+	const { parseCliArgs } = require('../lib/cli/flags.js')
+	const resDefault = parseCliArgs(['lookml-parser', 'foo.lkml'])
+	if (resDefault.parseFilesOptions.inclusionMetadata !== true) {
+		throw new Error("Expected inclusionMetadata: true by default in CLI")
+	}
+	const resDisabled = parseCliArgs(['lookml-parser', '--no-inclusion-metadata', 'foo.lkml'])
+	if (resDisabled.parseFilesOptions.inclusionMetadata !== false) {
+		throw new Error("Expected inclusionMetadata: false when --no-inclusion-metadata is passed")
+	}
+	const resValidation = parseCliArgs(['lookml-parser', '--validation-mode', 'foo.lkml'])
+	if (resValidation.parseFilesOptions.inclusionMetadata !== false) {
+		throw new Error("Expected inclusionMetadata: false by default with --validation-mode")
+	}
+	return "ok"
+})
+
 runner.test("cli.run writes and uses disk cache when --cache-dir is passed", async () => {
 	const fs = require('fs')
 	const cli = require('../lib/cli')
